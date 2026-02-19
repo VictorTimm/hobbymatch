@@ -29,7 +29,7 @@ export default function SettingsPage() {
   const [hasChanges, setHasChanges] = useState(false);
 
   const handleNotificationChange = (key: keyof NotificationSettings) => {
-    setNotifications(prev => ({ ...prev, [key]: !prev[key] }));
+    setNotifications((prev) => ({ ...prev, [key]: !prev[key] }));
     setHasChanges(true);
   };
 
@@ -168,7 +168,7 @@ export default function SettingsPage() {
                     <p className="text-sm text-gray-600">
                       {themeOption === "light" && "Light theme for daytime use"}
                       {themeOption === "dark" && "Dark theme for low-light environments"}
-                      {themeOption === "system" && "Match your device's theme setting"}
+                      {themeOption === "system" && "Match your device&apos;s theme setting"}
                     </p>
                   </div>
                 </div>
@@ -206,7 +206,7 @@ export default function SettingsPage() {
             <div className="flex items-center justify-between rounded-lg border border-gray-200 p-4">
               <div>
                 <h3 className="font-semibold text-gray-900">Activity Status</h3>
-                <p className="mt-1 text-sm text-gray-600">Show when you're active on the platform</p>
+                <p className="mt-1 text-sm text-gray-600">Show when you&apos;re active on the platform</p>
               </div>
               <button
                 className={cn(
@@ -270,4 +270,3 @@ export default function SettingsPage() {
     </div>
   );
 }
-

@@ -63,7 +63,7 @@ export default function CompanyChallengePage() {
       {/* Stats Cards */}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card className="transition-all duration-200 hover:shadow-lg">
-          <CardContent className="p-4">
+          <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-gray-600">Team Progress</p>
@@ -75,7 +75,7 @@ export default function CompanyChallengePage() {
           </CardContent>
         </Card>
         <Card className="transition-all duration-200 hover:shadow-lg">
-          <CardContent className="p-4">
+          <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-gray-600">Your Progress</p>
@@ -87,7 +87,7 @@ export default function CompanyChallengePage() {
           </CardContent>
         </Card>
         <Card className="transition-all duration-200 hover:shadow-lg">
-          <CardContent className="p-4">
+          <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-gray-600">Team Rank</p>
@@ -99,7 +99,7 @@ export default function CompanyChallengePage() {
           </CardContent>
         </Card>
         <Card className="transition-all duration-200 hover:shadow-lg">
-          <CardContent className="p-4">
+          <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-gray-600">Team Members</p>
@@ -260,4 +260,3 @@ export default function CompanyChallengePage() {
     </div>
   );
 }
-

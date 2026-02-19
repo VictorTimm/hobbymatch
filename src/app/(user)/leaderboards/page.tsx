@@ -12,7 +12,7 @@ type LeaderboardEntry = {
   level: number;
   eventsAttended: number;
   badges: number;
-  change: number; // position change
+  change: number;
 };
 
 const mockLeaderboard: LeaderboardEntry[] = [
@@ -120,7 +120,7 @@ export default function LeaderboardsPage() {
       <div className="mb-6">
         <h1 className="text-3xl font-bold text-gray-900">Leaderboards</h1>
         <p className="mt-2 text-gray-600">
-          See who's leading the way in events, XP, and community engagement
+          See who&apos;s leading the way in events, XP, and community engagement
         </p>
       </div>
 
@@ -284,4 +284,3 @@ export default function LeaderboardsPage() {
     </div>
   );
 }
-

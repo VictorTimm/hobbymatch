@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { Users, UserPlus, MessageSquare, TrendingUp, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -139,7 +139,7 @@ export default function CommunitiesPage() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-600">You've Joined</p>
+                <p className="text-sm text-gray-600">You&apos;ve Joined</p>
                 <p className="mt-1 text-2xl font-bold text-[#ff7043]">{joinedCount}</p>
               </div>
               <UserPlus className="h-8 w-8 text-[#ff7043]" />
@@ -254,4 +254,3 @@ export default function CommunitiesPage() {
     </div>
   );
 }
-

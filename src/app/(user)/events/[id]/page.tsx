@@ -4,11 +4,36 @@ import { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Calendar, MapPin, Users, Clock, User, MessageSquare, Share2 } from "lucide-react";
+import { Calendar, MapPin, Users, Clock, User, Share2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-// Mock event data - in a real app, this would come from an API
-const mockEventDetails: Record<string, any> = {
+type EventAgendaItem = {
+  time: string;
+  activity: string;
+};
+
+type EventDetail = {
+  id: string;
+  title: string;
+  description: string;
+  fullDescription: string;
+  date: string;
+  time: string;
+  location: string;
+  category: string;
+  participants: number;
+  maxParticipants: number;
+  organizer: {
+    name: string;
+    email: string;
+    bio: string;
+  };
+  isJoined: boolean;
+  requirements: string[];
+  agenda: EventAgendaItem[];
+};
+
+const mockEventDetails: Record<string, EventDetail> = {
   "1": {
     id: "1",
     title: "Morning Yoga Session",
@@ -104,7 +129,7 @@ export default function EventDetailPage() {
         <Card>
           <CardContent className="p-12 text-center">
             <h2 className="text-2xl font-bold text-gray-900">Event Not Found</h2>
-            <p className="mt-2 text-gray-600">The event you're looking for doesn't exist.</p>
+            <p className="mt-2 text-gray-600">The event you&apos;re looking for doesn&apos;t exist.</p>
             <Button
               className="mt-4 bg-[#4a1040] text-white hover:bg-[#6b1a5a]"
               onClick={() => router.push("/events")}
@@ -203,7 +228,7 @@ export default function EventDetailPage() {
             <CardContent className="p-6">
               <h2 className="mb-4 text-xl font-bold text-gray-900">Agenda</h2>
               <div className="space-y-3">
-                {event.agenda.map((item: any, index: number) => (
+                {event.agenda.map((item: EventAgendaItem, index: number) => (
                   <div
                     key={index}
                     className="flex gap-4 rounded-lg border border-gray-200 p-4 transition-all duration-200 hover:bg-gray-50"
@@ -322,4 +347,3 @@ export default function EventDetailPage() {
     </div>
   );
 }
-
