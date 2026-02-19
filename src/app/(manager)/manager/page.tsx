@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import ManagerHomeClient from "@/app/(manager)/manager/ManagerHomeClient";
 
+export const dynamic = "force-dynamic";
+
 export default function ManagerHomePage() {
   return (
     <Suspense
