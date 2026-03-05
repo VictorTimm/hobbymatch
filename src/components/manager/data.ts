@@ -423,3 +423,32 @@ export const companyChallengeMonitorData = {
     "Two activities show lower completion than expected.",
   ],
 };
+
+export function getChartVisualTargets(
+  timePeriod: TimePeriod,
+  initiativeType: InitiativeType,
+) {
+  const periodScale = timePeriod === "weekly" ? 0.7 : timePeriod === "monthly" ? 1 : 1.15;
+  const typeScale =
+    initiativeType === "hr-driven"
+      ? 1.05
+      : initiativeType === "employee-initiated"
+        ? 0.92
+        : 1;
+
+  return {
+    participationBenchmark: Math.round(34 * periodScale * typeScale),
+    satisfactionTarget: Math.round(80 * typeScale),
+    healthyBand: {
+      min: Math.round(77 * typeScale),
+      max: Math.round(84 * typeScale),
+    },
+    budgetShareBenchmark: 25,
+    benchmarkContext:
+      timePeriod === "weekly"
+        ? "Weekly benchmark"
+        : timePeriod === "quarterly"
+          ? "Quarterly benchmark"
+          : "Monthly benchmark",
+  };
+}

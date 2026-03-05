@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -237,15 +238,19 @@ export default function Dashboard() {
             <CardContent className="space-y-4 p-4">
               {matches.map((match) => (
                 <div key={match.id} className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
+                  <Link
+                    href={`/profile/${match.id}`}
+                    className="flex items-center gap-3 transition-opacity hover:opacity-90"
+                  >
                     <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-200">
                       <User className="h-5 w-5 text-gray-600" />
                     </div>
                     <div>
                       <p className="font-medium text-gray-900">{match.name}</p>
                       <p className="text-sm text-gray-500">{match.matchPercentage}% match</p>
+                      <p className="text-xs text-[#4a1040]">View profile</p>
                     </div>
-                  </div>
+                  </Link>
                   <Button
                     variant={match.isConnected ? "secondary" : "default"}
                     size="sm"

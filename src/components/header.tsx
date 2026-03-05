@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useMemo } from "react";
+import Link from "next/link";
 import {
   Bell,
   User as UserIcon,
@@ -10,9 +11,12 @@ import {
   Settings,
   LogOut,
   BriefcaseBusiness,
+  Search,
+  User,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
+import { searchColleagues } from "@/data/mockProfiles";
 
 type Notification = {
   id: string;
@@ -56,9 +60,17 @@ export function Header() {
     time: "",
     location: "",
   });
+  const [showSearchDropdown, setShowSearchDropdown] = useState(false);
+  const [headerSearchQuery, setHeaderSearchQuery] = useState("");
 
   const notificationRef = useRef<HTMLDivElement>(null);
   const userMenuRef = useRef<HTMLDivElement>(null);
+  const searchRef = useRef<HTMLDivElement>(null);
+
+  const headerSearchResults = useMemo(
+    () => searchColleagues(headerSearchQuery).slice(0, 5),
+    [headerSearchQuery],
+  );
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -70,6 +82,9 @@ export function Header() {
       }
       if (userMenuRef.current && !userMenuRef.current.contains(event.target as Node)) {
         setShowUserMenu(false);
+      }
+      if (searchRef.current && !searchRef.current.contains(event.target as Node)) {
+        setShowSearchDropdown(false);
       }
     };
 
@@ -124,7 +139,76 @@ export function Header() {
 
         <div className="flex-1" />
 
-        <div className="flex items-center gap-2 lg:gap-4">
+        <div className="relative flex items-center gap-2 lg:gap-4" ref={searchRef}>
+          <div className="hidden sm:block">
+            <button
+              type="button"
+              onClick={() => setShowSearchDropdown(true)}
+              className="flex items-center gap-2 rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-500 transition-all hover:border-gray-300 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#4a1040]"
+            >
+              <Search className="h-4 w-4" />
+              <span>Search colleagues...</span>
+            </button>
+            {showSearchDropdown && (
+              <div className="animate-scaleIn absolute right-0 top-full z-50 mt-2 w-96 rounded-lg border border-gray-200 bg-white shadow-lg">
+                <div className="border-b border-gray-100 p-2">
+                  <input
+                    type="search"
+                    placeholder="Name, interest, or department..."
+                    value={headerSearchQuery}
+                    onChange={(e) => setHeaderSearchQuery(e.target.value)}
+                    autoFocus
+                    className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-[#4a1040] focus:outline-none focus:ring-1 focus:ring-[#4a1040]"
+                  />
+                </div>
+                <div className="max-h-80 overflow-y-auto">
+                  {headerSearchResults.length === 0 ? (
+                    <p className="p-4 text-sm text-gray-500">No results. Try another search.</p>
+                  ) : (
+                    headerSearchResults.map(({ id, profile }) => (
+                      <div key={id} className="flex items-center justify-between border-b border-gray-100 p-3 last:border-0">
+                        <Link
+                          href={`/profile/${id}`}
+                          onClick={() => setShowSearchDropdown(false)}
+                          className="flex items-center gap-3 hover:opacity-90"
+                        >
+                          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gray-200">
+                            <User className="h-4 w-4 text-gray-600" />
+                          </div>
+                          <div>
+                            <p className="font-medium text-gray-900">{profile.name}</p>
+                            <p className="text-xs text-gray-500">
+                              {[profile.department, profile.team].filter(Boolean).join(" · ") || "—"}
+                            </p>
+                          </div>
+                        </Link>
+                        <Button
+                          size="sm"
+                          className="bg-[#4a1040] text-white hover:bg-[#6b1a5a]"
+                          onClick={() => {
+                            router.push(`/profile/${id}`);
+                            setShowSearchDropdown(false);
+                          }}
+                        >
+                          View
+                        </Button>
+                      </div>
+                    ))
+                  )}
+                </div>
+                <div className="border-t border-gray-100 p-2">
+                  <Link
+                    href={`/colleagues${headerSearchQuery ? `?q=${encodeURIComponent(headerSearchQuery)}` : ""}`}
+                    onClick={() => setShowSearchDropdown(false)}
+                    className="block rounded-lg py-2 text-center text-sm font-medium text-[#4a1040] hover:bg-gray-50"
+                  >
+                    See all results
+                  </Link>
+                </div>
+              </div>
+            )}
+          </div>
+
           <Button
             className="bg-[#4a1040] text-xs text-white shadow-md transition-all duration-200 hover:scale-105 hover:bg-[#6b1a5a] hover:shadow-lg active:scale-95 lg:text-sm"
             onClick={() => setShowCreateModal(true)}

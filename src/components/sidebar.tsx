@@ -6,6 +6,7 @@ import {
   LayoutDashboard,
   Calendar,
   Users,
+  UserPlus,
   Trophy,
   Flag,
   User,
@@ -16,6 +17,7 @@ import { cn } from "@/lib/utils";
 
 const navigation = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
+  { name: "Find colleagues", href: "/colleagues", icon: UserPlus },
   { name: "Events", href: "/events", icon: Calendar },
   { name: "Communities", href: "/communities", icon: Users },
   { name: "Leaderboards", href: "/leaderboards", icon: Trophy },

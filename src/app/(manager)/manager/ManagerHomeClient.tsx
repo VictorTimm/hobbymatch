@@ -7,7 +7,11 @@ import { KpiCard } from "@/components/manager/KpiCard";
 import { BarChartDemo } from "@/components/manager/charts/BarChartDemo";
 import { LineChartDemo } from "@/components/manager/charts/LineChartDemo";
 import { PieChartDemo } from "@/components/manager/charts/PieChartDemo";
-import { analyticsData, managerInitiatives } from "@/components/manager/data";
+import {
+  analyticsData,
+  getChartVisualTargets,
+  managerInitiatives,
+} from "@/components/manager/data";
 import { formatDeCurrencyLike, formatDeNumber } from "@/components/manager/format";
 import type { InitiativeType, TimePeriod } from "@/components/manager/types";
 
@@ -36,6 +40,7 @@ export default function ManagerHomeClient() {
   };
 
   const filteredData = analyticsData[initiativeType][timePeriod];
+  const chartTargets = getChartVisualTargets(timePeriod, initiativeType);
 
   const previousFactor =
     timePeriod === "weekly" ? 0.96 : timePeriod === "monthly" ? 0.92 : 0.89;
@@ -139,15 +144,23 @@ export default function ManagerHomeClient() {
         <BarChartDemo
           title="Participation by Initiative Category (Bar)"
           data={filteredData.participation}
+          benchmark={chartTargets.participationBenchmark}
+          benchmarkLabel={chartTargets.benchmarkContext}
         />
         <LineChartDemo
           title="Satisfaction Trend (Line)"
           data={filteredData.satisfactionTrend}
           valueSuffix="%"
+          targetValue={chartTargets.satisfactionTarget}
+          healthyBand={chartTargets.healthyBand}
         />
       </div>
 
-      <PieChartDemo title="Budget Allocation Breakdown (Pie)" data={filteredData.budgetAllocation} />
+      <PieChartDemo
+        title="Budget Allocation Breakdown (Pie)"
+        data={filteredData.budgetAllocation}
+        benchmarkShare={chartTargets.budgetShareBenchmark}
+      />
 
       <div id="initiatives" className="space-y-3">
         <h2 className="text-lg font-semibold text-gray-900">Initiatives</h2>

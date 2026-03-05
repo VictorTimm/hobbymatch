@@ -159,6 +159,11 @@ export default function InitiativeDrilldownPage() {
         title="Participant Trend (Drill-Down)"
         data={drilldown.participantTrend}
         valueSuffix=""
+        targetValue={drilldown.participants}
+        healthyBand={{
+          min: Math.round(drilldown.participants * 0.9),
+          max: Math.round(drilldown.participants * 1.08),
+        }}
       />
 
       <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition hover:shadow-md">
